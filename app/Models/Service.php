@@ -11,7 +11,12 @@ class Service extends Model
 
     protected $fillable = ['nom', 'code', 'responsable_id'];
 
-    public function users()
+    public function responsable(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'responsable_id');
+    }
+
+    public function membres(): HasMany
     {
         return $this->hasMany(User::class);
     }

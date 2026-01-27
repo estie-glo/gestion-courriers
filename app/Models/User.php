@@ -25,6 +25,14 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+     protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'is_active' => 'boolean',
+        ];
+    }
 
     public function role()
     {
@@ -34,5 +42,24 @@ class User extends Authenticatable
     public function service()
     {
         return $this->belongsTo(Service::class);
+    }
+    public function getFullNameAttribute(): string
+    {
+        return "{$this->name} {$this->prenom}";
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role?->nom === 'Administrateur';
+    }
+
+    public function isSecretariat(): bool
+    {
+        return $this->role?->nom === 'Secrétariat';
+    }
+
+    public function isResponsable(): bool
+    {
+        return $this->role?->nom === 'Responsable';
     }
 }

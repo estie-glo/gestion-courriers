@@ -2,15 +2,14 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\User;
 use App\Models\Role;
 use App\Models\Service;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-    
     public function run(): void
     {
         $adminRole = Role::where('nom', 'Administrateur')->first();
@@ -19,9 +18,9 @@ class UserSeeder extends Seeder
         $agentRole = Role::where('nom', 'Agent')->first();
 
         $serviceRH = Service::where('code', 'RH')->first();
-        $serviceIT = Service::where('code', 'IT')->first();
         $serviceCourrier = Service::where('code', 'COURRIER')->first();
 
+        // Admin
         User::firstOrCreate(
             ['email' => 'admin@administration.cm'],
             [
@@ -34,6 +33,7 @@ class UserSeeder extends Seeder
             ]
         );
 
+        // Secrétariat
         User::firstOrCreate(
             ['email' => 'secretariat@administration.cm'],
             [
@@ -47,7 +47,8 @@ class UserSeeder extends Seeder
             ]
         );
 
-        User::firstOrCreate(
+        // Responsable RH
+        $responsableRH = User::firstOrCreate(
             ['email' => 'responsable.rh@administration.cm'],
             [
                 'name' => 'Responsable',
@@ -60,6 +61,9 @@ class UserSeeder extends Seeder
             ]
         );
 
+        $serviceRH->update(['responsable_id' => $responsableRH->id]);
+
+        // Agent
         User::firstOrCreate(
             ['email' => 'agent@administration.cm'],
             [
@@ -72,11 +76,7 @@ class UserSeeder extends Seeder
                 'is_active' => true,
             ]
         );
-        //  Affichage dans la console après la création
-        $this->command->info(' Comptes créés :');
-        $this->command->info('Admin        : admin@administration.cm / password');
-        $this->command->info('Secrétariat  : secretariat@administration.cm / password');
-        $this->command->info('Responsable  : responsable.rh@administration.cm / password');
-        $this->command->info('Agent        : agent@administration.cm / password');
+
+        $this->command->info('✅ 4 utilisateurs créés');
     }
 }
