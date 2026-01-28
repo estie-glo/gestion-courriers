@@ -62,4 +62,15 @@ class User extends Authenticatable
     {
         return $this->role?->nom === 'Responsable';
     }
+
+
+public function courriersCreated(): HasMany
+{
+    return $this->hasMany(Courrier::class, 'created_by');
+}
+
+public function piecesJointesUploaded(): HasMany
+{
+    return $this->hasMany(PieceJointe::class, 'uploaded_by');
+}
 }

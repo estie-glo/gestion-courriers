@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Storage;
 class PieceJointe extends Model
 {
     use HasFactory;
+    
+    protected $table = 'pieces_jointes';
+
 
     protected $fillable = [
         'courrier_id',

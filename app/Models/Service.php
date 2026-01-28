@@ -20,4 +20,14 @@ class Service extends Model
     {
         return $this->hasMany(User::class);
     }
+
+    public function courriersRecus(): HasMany
+{
+    return $this->hasMany(Courrier::class, 'service_destinataire_id');
+}
+
+public function courriersEmis(): HasMany
+{
+    return $this->hasMany(Courrier::class, 'service_emetteur_id');
+}
 }
