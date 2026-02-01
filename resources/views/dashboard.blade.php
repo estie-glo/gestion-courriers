@@ -252,4 +252,17 @@
             @endif
         </div>
     </div>
+
+
+    <div class="bg-white p-6 rounded-lg shadow">
+    <div class="flex items-center justify-between">
+        <div>
+            <p class="text-sm text-gray-600">Courriers sortants</p>
+            <p class="text-3xl font-bold text-green-600">{{ \App\Models\Courrier::where('type', 'sortant')->count() }}</p>
+        </div>
+        <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+        </svg>
+    </div>
+</div>
 </x-app-layout>

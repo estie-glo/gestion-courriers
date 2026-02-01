@@ -61,6 +61,26 @@ class CourrierController extends Controller
             'pieces_jointes.*' => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:10240',
         ]);
 
+        $validated = $request->validate([
+    'type' => 'required|in:entrant,sortant',
+    'objet' => 'required|string|max:255',
+    // ...
+    
+    // ENTRANT
+    'expediteur' => 'required_if:type,entrant|nullable|string|max:255',
+    'date_reception' => 'required_if:type,entrant|nullable|date',
+    'service_destinataire_id' => 'required_if:type,entrant|nullable|exists:services,id',
+    
+    // SORTANT ✅
+    'destinataire' => 'required_if:type,sortant|nullable|string|max:255',
+    'date_envoi' => 'required_if:type,sortant|nullable|date',
+    'service_emetteur_id' => 'required_if:type,sortant|nullable|exists:services,id',
+    
+    'date_echeance' => 'nullable|date|after:today',
+    'observation' => 'nullable|string',
+    'pieces_jointes.*' => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:10240',
+]);
+
         DB::beginTransaction();
         try {
             $validated['reference'] = Courrier::generateReference();
@@ -148,4 +168,5 @@ class CourrierController extends Controller
             'uploaded_by' => Auth::id(),
         ]);
     }
+    
 }

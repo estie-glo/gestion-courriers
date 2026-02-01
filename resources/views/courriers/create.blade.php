@@ -148,6 +148,9 @@
                                         @foreach($services as $service)
                                             <option value="{{ $service->id }}" {{ old('service_emetteur_id') == $service->id ? 'selected' : '' }}>
                                                 {{ $service->nom }}
+                                                
+                    
+                                                
                                             </option>
                                         @endforeach
                                     </select>
